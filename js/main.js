@@ -3,9 +3,12 @@ import { COR, FONTE, tela, recorte, reticula, comBorda, letras, roda, cartazes, 
 import { criarPalco, estadoDe } from './palco.js';
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const reduzir = matchMedia('(prefers-reduced-motion: reduce)').matches, esc = (s) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
-const imagem = (u) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = u; });
+// nada aqui pode segurar a página para sempre: foto que falha tenta de novo e, no fim, vira um recorte vazio; fonte tem prazo de 3 s
+const prazo = (p, ms) => Promise.race([p, new Promise((ok) => setTimeout(ok, ms))]);
+const baixar = (u) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = u; });
+const imagem = async (u) => await prazo(baixar(u), 6000) || await prazo(baixar(u + '?2'), 4000) || tela(400, 500);
 const ext = window.EXT || 'webp';
-const [F] = await Promise.all([Promise.all(['eugenio', 'lobo', 'uyara', 'aovivo'].map((k) => imagem(`img/${k}.${ext}`))).then(([eugenio, lobo, uyara, aovivo]) => ({ eugenio, lobo, uyara, aovivo })), ...['"Bowlby One"', '"Abril Fatface"', '"Familjen Grotesk"'].map((f) => document.fonts.load(`40px ${f}`).catch(() => 0))]);
+const [F] = await Promise.all([Promise.all(['eugenio', 'lobo', 'uyara', 'aovivo'].map((k) => imagem(`img/${k}.${ext}`))).then(([eugenio, lobo, uyara, aovivo]) => ({ eugenio, lobo, uyara, aovivo })), ...['"Bowlby One"', '"Abril Fatface"', '"Familjen Grotesk"'].map((f) => prazo(document.fonts.load(`40px ${f}`).catch(() => 0), 3000))]);
 
 // ---------- rolagem e palco ----------
 const lenis = reduzir ? null : new Lenis({ lerp: .09, smoothWheel: true });
