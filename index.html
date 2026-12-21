@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3 em 1 · Uyara Torrente, Eugênio Fim e Fernando Lobo</title>
+<meta name="description" content="Três compositores do Paraná, três repertórios, um show tocado a três.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="3 em 1 · Uyara Torrente, Eugênio Fim e Fernando Lobo">
+<meta property="og:description" content="Três compositores do Paraná, três repertórios, um show tocado a três.">
+<meta property="og:type" content="website"><meta property="og:image" content="https://eugeniofim.github.io/3em1-site/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e4e8e2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='10' height='30' fill='%23ffc400'/%3E%3Crect x='10' width='10' height='30' fill='%23e0202b'/%3E%3Crect x='20' width='10' height='30' fill='%230c5a56'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bowlby+One&family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js" } }</script>
+</head>
+<body>
+<a class="pular" href="#musicas">Ir para as músicas</a>
+<div id="carga" role="status"><b>3</b><b>em</b><b>1</b><span class="so-leitor">Carregando</span></div>
+<header class="topo"><a href="#palco" class="marca" aria-label="3 em 1, voltar ao início">3 em 1</a><nav aria-label="Seções"><a href="#musicas">Músicas</a><a href="#livrinho">Livrinho</a><a href="#filme">Filme</a><a href="#contratar">Contratar</a></nav></header>
+<main>
+<section id="palco" class="palco">
+  <div class="fixo">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="fala f0"><h1>Três compositores.<br>Um show só.</h1><p>Uyara Torrente, Eugênio Fim e Fernando Lobo. Quando um canta, os outros dois são a banda.</p></div>
+    <div class="fala f1"><h2>Fernando Lobo</h2><p>Nasceu em Paranaguá e pesquisa o fandango e os sons caiçaras. Traz para hoje a rabeca, o cajón e os tambores do litoral.</p></div>
+    <div class="fala f2"><h2>Eugênio Fim</h2><p>Parte das matrizes afro-brasileiras e chega à música contemporânea: tonal, modal e atonal, com violão, guitarra e computador.</p></div>
+    <div class="fala f3"><h2>Uyara Torrente</h2><p>Voz d’A Banda Mais Bonita da Cidade, cantora, compositora e atriz. Na obra dela, a canção vira cena.</p></div>
+    <div class="fala f4"><h2>Os três juntos</h2><p>Trinta minutos da obra de cada um, uma hora e meia de show. Os três tocam o tempo todo.</p><a class="bt" href="#musicas">Ver as músicas</a></div>
+    <div class="cue" aria-hidden="true">role a página</div>
+  </div>
+</section>
+
+<section id="musicas" class="musicas">
+  <div class="cab"><h2>Vinte e quatro músicas em oito voltas</h2><p>A cada volta, os três passam pelo centro do palco com uma canção sua. A última é cantada junto.</p></div>
+  <div class="legenda" role="group" aria-label="Filtrar por quem canta"><button data-q="" aria-pressed="true">Todas</button><button data-q="L" aria-pressed="false"><i class="L"></i>Fernando Lobo</button><button data-q="E" aria-pressed="false"><i class="E"></i>Eugênio Fim</button><button data-q="U" aria-pressed="false"><i class="U"></i>Uyara Torrente</button></div>
+  <ol id="lista" class="lista"></ol>
+</section>
+
+<section id="livrinho" class="livrinho">
+  <div class="cab"><h2>O livrinho</h2><p>De onde vem cada som. Vire as páginas.</p></div>
+  <div id="livro" class="livro" tabindex="0" aria-label="Livrinho do show. Use as setas para virar as páginas."></div>
+  <div class="ctl"><button id="ant" aria-label="Página anterior">←</button><span id="pag" aria-live="polite"></span><button id="prox" aria-label="Próxima página">→</button></div>
+</section>
+
+<section id="filme" class="filme">
+  <div class="cab"><h2>O filme</h2></div>
+  <video controls playsinline preload="none" poster="video/capa.jpg" src="video/3-em-1.mp4" aria-label="Vídeo do projeto 3 em 1, em colagem animada com texto na tela"></video>
+</section>
+
+<section id="contratar" class="contratar">
+  <div class="cab"><h2>Leve para o seu palco</h2><p>Três pessoas, 16 canais, sem bateria e sem amplificador. Cabe no teatro, na praça e no café.</p></div>
+  <div class="mapa" role="img" aria-label="Mapa de palco visto da plateia: Eugênio Fim à esquerda, Uyara Torrente no meio e Fernando Lobo à direita, cada um com um monitor à frente.">
+    <div><canvas data-av="eugenio" width="360" height="360"></canvas><b>Eugênio Fim</b><span>voz, violão, guitarra e computador</span></div>
+    <div><canvas data-av="uyara" width="360" height="360"></canvas><b>Uyara Torrente</b><span>voz</span></div>
+    <div><canvas data-av="lobo" width="360" height="360"></canvas><b>Fernando Lobo</b><span>voz, rabeca e percussão</span></div>
+    <p>público</p>
+  </div>
+  <dl class="fatos"><div><dt>Duração</dt><dd>90 minutos</dd></div><div><dt>Classificação</dt><dd>Livre</dd></div><div><dt>Montagem</dt><dd>40 minutos</dd></div><div><dt>Palco mínimo</dt><dd>5 × 3 m</dd></div></dl>
+  <p class="bts"><a class="bt" href="https://wa.me/5541991566444?text=Ol%C3%A1%2C%20Eug%C3%AAnio!%20Vi%20o%20site%20do%203%20em%201%20e%20quero%20falar%20sobre%20um%20show." target="_blank" rel="noopener">Falar sobre um show</a><a class="bt claro" href="docs/3-em-1-rider-e-mapa-de-palco.pdf" download>Baixar rider técnico</a><a class="bt claro" href="docs/3-em-1-repertorio.pdf" download>Baixar repertório</a></p>
+</section>
+</main>
+<footer><p>3 em 1</p><small>Uyara Torrente, Eugênio Fim e Fernando Lobo. Curitiba e litoral do Paraná, 2027.</small></footer>
+<div id="tocador" class="tocador" hidden><button id="play" aria-label="Pausar"></button><div><b id="tnome"></b><input id="tbarra" type="range" min="0" max="1000" value="0" aria-label="Posição da música"></div><span id="ttempo"></span></div>
+<script src="data/show.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
