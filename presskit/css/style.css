@@ -74,3 +74,5 @@ footer { background: var(--tinta); color: var(--papel); padding: 1.6rem var(--la
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition-duration: .01s !important; } .teatro { height: 520vh; } }
 
 @media (min-width: 900px) { .tec { padding-bottom: 9.5rem; } } /* o chão do palco inclinado passa da caixa */
+
+.quadro .bts[hidden] { display: none; }

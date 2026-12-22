@@ -45,8 +45,8 @@ $('#app').innerHTML = `
  <div class="discos"><h3>${T.musicas.discos}</h3><ul>${DISCOS.map((d) => `<li class="q ${d.q}"><div><b>${d.t}</b><span>${NOME[d.q]}, ${d.a}</span></div><div>${d.l.map(([n, h]) => `<a href="${h}" ${fora}>${n}</a>`).join('')}</div></li>`).join('')}</ul></div></section>
 
 <section class="sec filme" id="filme"><div class="cab">${resgate(T.filme.h, 'h2', { sem: 5, evita: '--tinta' })}<p>${T.filme.p}</p></div>
- <div class="quadro"><video src="video/3-em-1.mp4" poster="video/capa.jpg" muted loop playsinline preload="none"></video><div class="bts"><button class="bt" id="vercomsom">${T.filme.b}</button></div></div>
- <div class="bts baixa"><a class="bt" href="video/3-em-1.mp4" download>${T.filme.h1}</a><a class="bt" href="video/3-em-1-vertical.mp4" download>${T.filme.v1}</a></div></section>
+ <div class="quadro"><video src="video/3-em-1.mp4?v=2" poster="video/capa.jpg" muted loop playsinline preload="none"></video><div class="bts"><button class="bt" id="vercomsom">${T.filme.b}</button></div></div>
+ <div class="bts baixa"><a class="bt" href="video/3-em-1.mp4?v=2" download>${T.filme.h1}</a><a class="bt" href="video/3-em-1-vertical.mp4?v=2" download>${T.filme.v1}</a></div></section>
 
 <section class="sec videos" id="videos">${ades('boca', COR.sangue, 'right:7%;top:4rem', .3, '17rem')}<div class="cab">${resgate(T.videos.h, 'h2', { sem: 9 })}<p>${T.videos.p}</p></div>
  <ul class="vids">${VIDEOS.map((x) => `<li class="vid ${x.q} cai"><div class="cx"><button data-y="${x.y}" aria-label="${T.videos.ver}: ${x.t}"><img src="img/v/${x.y}.webp" alt="" loading="lazy" width="1280" height="720"><span class="tk">${T.videos.ver}</span></button></div><h3>${(L === 'en' && x.ten) || x.t}</h3><p>${x[L]}</p></li>`).join('')}</ul></section>
